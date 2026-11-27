@@ -1,0 +1,26 @@
+# One keyword per line. Matching ignores capitalization.
+# Short keywords (AI, GPT, RAG, LLM) match only as whole words.
+AI
+Gemini
+Claude
+ChatGPT
+# (ChatGPT also matches "Chat GPT" and "chat-gpt")
+Grok
+OpenAI
+GPT
+Copilot
+Midjourney
+Perplexity
+DeepSeek
+Llama
+Mistral
+Stable Diffusion
+LLM
+Machine Learning
+Deep Learning
+Generative AI
+Prompt Engineering
+AI Agents
+RAG
+LangChain
+Neural Network

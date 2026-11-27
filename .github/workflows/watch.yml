@@ -1,0 +1,29 @@
+name: Telegram keyword watch
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check channel
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 watcher.py
+      - name: Save last seen post
+        run: |
+          if ! git diff --quiet state.json; then
+            git config user.name "watcher-bot"
+            git config user.email "watcher-bot@users.noreply.github.com"
+            git commit -m "Update last seen post" state.json
+            git push
+          fi
